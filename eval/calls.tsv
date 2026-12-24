@@ -1,0 +1,21 @@
+# id	expected_outcome	expected_lang	patient turns separated by |
+1	CONFIRMED	EN	Yes, I'll be there.
+2	CONFIRMED	EN	Yeah that works for me
+3	CONFIRMED	EN	Hmm what?|Yes I confirm
+4	RESCHEDULED	EN	I can't make it that day|Tuesday please
+5	RESCHEDULED	EN	Can we move it to another day?|The second one
+6	RESCHEDULED	EN	I need to reschedule|uh|Thursday works
+7	CANCELLED	EN	Please cancel it, I don't need it anymore
+8	CANCELLED	EN	I'm not coming, my name is John Smith and my MRN is 448812
+9	HANDOFF	EN	Can I talk to a nurse?
+10	HANDOFF	EN	I have a question about my test results, can I speak to someone
+11	HANDOFF	EN	What is this about|I don't know
+12	HANDOFF	EN	I need to reschedule|Can I talk to a person instead
+13	CONFIRMED	ES	Español|Sí, ahí estaré
+14	CONFIRMED	ES	Sí, claro
+15	RESCHEDULED	ES	No puedo ese día|El martes por favor
+16	RESCHEDULED	ES	Quiero cambiar la cita|El jueves
+17	CANCELLED	ES	Ya no la necesito, quiero cancelar
+18	HANDOFF	ES	Quiero hablar con una persona
+19	HANDOFF	ES	Español|no sé|eh
+20	CONFIRMED	EN	Sounds good, call me at 631-555-0142 if anything changes

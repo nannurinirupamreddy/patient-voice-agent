@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: javac -d out $(find src -name '*.java')
+      - run: java -cp out voice.AllTests
+      - run: java -cp out voice.eval.RunEval eval/calls.tsv
+      - run: java -cp out voice.eval.RunEval eval/holdout.tsv

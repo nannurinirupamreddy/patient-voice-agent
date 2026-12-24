@@ -1,0 +1,11 @@
+# Held-out calls written after the rules were frozen; not used for tuning.
+21	RESCHEDULED	EN	Not tomorrow, I'm traveling|Tuesday
+22	CONFIRMED	EN	Of course, see you then
+23	CANCELLED	EN	No, I already got the test done somewhere else
+24	RESCHEDULED	EN	Something came up at work|first one
+25	HANDOFF	EN	Is this covered by my insurance?|I'm not sure
+26	CONFIRMED	EN	Yes but can I bring my daughter
+27	RESCHEDULED	ES	Mañana no puedo|el primero
+28	CONFIRMED	ES	Sí, gracias
+29	CANCELLED	ES	No voy a ir, gracias
+30	HANDOFF	EN	Who is this?|Who is calling?
