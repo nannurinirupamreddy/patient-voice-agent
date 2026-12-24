@@ -1,0 +1,11 @@
+# Second held-out set, written after the Gemini prompt change and before any run on it.
+31	CONFIRMED	EN	Absolutely, I'll see you there
+32	RESCHEDULED	EN	My car broke down so tomorrow is out|Thursday then
+33	CANCELLED	EN	My doctor said I don't need the follow-up anymore
+34	HANDOFF	EN	How much will this cost me?|I don't know
+35	RESCHEDULED	EN	Could we do next week instead?|the first slot
+36	CONFIRMED	EN	Mhm, yep, I'll come in
+37	HANDOFF	EN	I want to talk to my doctor about the results first
+38	RESCHEDULED	ES	Tengo trabajo mañana|el jueves
+39	CONFIRMED	ES	Sí, ahí nos vemos
+40	CANCELLED	ES	Ya me hice la prueba en otro lugar, cancele por favor

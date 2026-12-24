@@ -11,3 +11,4 @@ jobs:
       - run: java -cp out voice.AllTests
       - run: java -cp out voice.eval.RunEval eval/calls.tsv
       - run: java -cp out voice.eval.RunEval eval/holdout.tsv
+      - run: java -cp out voice.eval.RunEval eval/holdout2.tsv

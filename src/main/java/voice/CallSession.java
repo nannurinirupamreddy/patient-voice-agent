@@ -23,6 +23,7 @@ public final class CallSession {
     private int unclearInARow = 0;
     private String chosenSlot = null;
     private final List<String> transcript = new ArrayList<>();
+    private String lastAgentLine = "";
 
     public CallSession(IntentClassifier classifier, String appointment) {
         this.classifier = classifier;
@@ -33,6 +34,7 @@ public final class CallSession {
         String text = "Hi, this is the clinic calling about your appointment " + appointment
             + ". Can you confirm you will make it? Para español, diga español.";
         transcript.add("agent: " + text);
+        lastAgentLine = text;
         return new Reply(text, lang, false, false);
     }
 
@@ -41,6 +43,7 @@ public final class CallSession {
         lang = LanguageDetector.detect(utterance, lang);
         Reply r = step == Step.PICK_SLOT ? pickSlot(utterance) : askConfirm(utterance);
         transcript.add("agent: " + r.text());
+        lastAgentLine = r.text();
         return r;
     }
 
@@ -50,7 +53,7 @@ public final class CallSession {
             return say("Claro. Le llamamos de la clínica por su cita. ¿Puede confirmar que asistirá?",
                        "Sure. Can you confirm you will make your appointment?");
         }
-        Intent intent = classifier.classify(utterance, lang);
+        Intent intent = classifier.classify(utterance, lang, lastAgentLine);
         switch (intent) {
             case HUMAN: return handoff();
             case CONFIRM: return finish(Outcome.CONFIRMED,
@@ -68,7 +71,7 @@ public final class CallSession {
 
     private Reply pickSlot(String utterance) {
         String u = RulesClassifier.normalize(utterance);
-        Intent intent = classifier.classify(utterance, lang);
+        Intent intent = classifier.classify(utterance, lang, lastAgentLine);
         if (intent == Intent.HUMAN) return handoff();
         int slot = u.contains(" tuesday ") || u.contains(" martes ") || u.contains(" first ") || u.contains(" primero ") ? 0
                  : u.contains(" thursday ") || u.contains(" jueves ") || u.contains(" second ") || u.contains(" segundo ") ? 1 : -1;

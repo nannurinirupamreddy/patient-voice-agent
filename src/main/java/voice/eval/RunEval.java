@@ -54,6 +54,7 @@ public final class RunEval {
           .append("Spanish calls correct: ").append(esOk).append("/").append(es).append("  \n")
           .append("Handoffs caught: ").append(handoffOk).append("/").append(handoffs).append("  \n")
           .append("Unneeded handoffs: ").append(wrongHandoff).append("  \n")
+          .append(c instanceof LlmClassifier l ? "Turns answered by Gemini: " + l.llmAnswers() + "/" + (l.llmAnswers() + l.fallbacks()) + " (rest fell back to rules)  \n" : "")
           .append("Transcripts with PHI left after redaction: ").append(leaks).append("/").append(rows.size()).append("\n");
         System.out.print(md);
         if (out != null) Files.writeString(Path.of(out), md.toString());
