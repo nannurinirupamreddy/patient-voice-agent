@@ -19,19 +19,25 @@ patient speaks ─ Twilio speech-to-text ─POST /gather (SpeechResult)──▶
 
 ## Results
 
-| Set | Classifier | Outcome correct | Language | PHI left in logs |
-|---|---|---|---|---|
-| `eval/calls.tsv` (20 calls, used while writing rules) | Rules | 20/20 | 20/20 | 0/20 |
-| `eval/holdout.tsv` (10 calls, written after rules were frozen) | Rules | **6/10** | 10/10 | 0/10 |
-| `eval/holdout.tsv` | Gemini | *run below* | | |
+| Set | Rules | Gemini 2.5 Flash |
+|---|---|---|
+| `eval/calls.tsv`: 20 calls, used while writing the rules | 20/20 | – |
+| `eval/holdout.tsv`: 10 calls, written after the rules were frozen | 6/10 | 6/10 (first run, see below) |
+| `eval/holdout2.tsv`: 10 calls, written before any Gemini run on them | **4/10** | **10/10** (13/13 turns answered by Gemini, 0 fallbacks) |
 
-The rules miss replies with no keyword ("Of course, see you then", "Not tomorrow, I'm traveling"). That gap is the reason for the LLM classifier.
+No transcript in any set kept PHI after redaction.
+
+**What changed between the two Gemini runs.** The first run used a 4-second timeout while 2.5 Flash was thinking, so some turns silently fell back to rules; the prompt also had no context about the question asked. The fix: 15-second timeout, thinking off, temperature 0, one retry on 429/5xx, the agent's question in the prompt, and a count of Gemini answers vs fallbacks. Because that prompt change came after seeing `holdout.tsv`, a fresh `holdout2.tsv` was written before measuring again.
+
+**Language.** On `holdout2` the Gemini run picked the right outcome on every call but answered 2 Spanish callers in English ("Tengo trabajo mañana" had no Spanish keyword). The language detector now counts Spanish and English function words instead of matching phrases; it gets 40/40 across all three sets. That fix was made after seeing those 2 misses.
+
+Ten calls is a small sample; treat these as a smoke test, not a benchmark.
 
 ## Run
 
 ```bash
 javac -d out $(find src -name '*.java')
-java -cp out voice.AllTests                         # 25 tests
+java -cp out voice.AllTests                         # 28 tests
 java -cp out voice.eval.RunEval eval/holdout.tsv    # rules
 GEMINI_API_KEY=... java -cp out voice.eval.RunEval eval/holdout.tsv eval/holdout_gemini.md
 java -cp out voice.VoiceServer                      # PORT, PUBLIC_URL, TWILIO_AUTH_TOKEN, STAFF_NUMBER

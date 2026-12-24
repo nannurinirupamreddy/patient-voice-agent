@@ -24,6 +24,9 @@ public final class AllTests {
 
         check("language switch", LanguageDetector.detect("Español", Lang.EN) == Lang.ES);
         check("language stays", LanguageDetector.detect("Tuesday", Lang.EN) == Lang.EN);
+        check("spanish without keyword", LanguageDetector.detect("Tengo trabajo mañana", Lang.EN) == Lang.ES);
+        check("short spanish slot keeps es", LanguageDetector.detect("el jueves", Lang.ES) == Lang.ES);
+        check("english sentence stays en", LanguageDetector.detect("I need to reschedule please", Lang.EN) == Lang.EN);
 
         CallSession s = new CallSession(rc, "tomorrow");
         s.greet();
